@@ -23,7 +23,11 @@ The next production deploy has the answer at the end of its log. Where Netlify s
 - The build waits for the answer, 5 minutes at most unless you change it, and this counts as build time. Set the wait to 0 and the check only starts; you read the answer in Automatio.
 - Deploy previews and branch deploys are not checked.
 - The key is stored in the team settings of the extension, at Netlify. It is read while a project you switched on is built. The settings page never shows it again.
-- The address of the deploy, the project's name and your extra words are sent to Automatio.
+- The extension is free. The checks run on your own Automatio account and its credits.
+
+## Your data
+
+For each check the address of the deploy, the project's name and your extra words are sent to Automatio, outside Netlify. The agent then reads the public pages of that deploy. Netlify is not responsible for the privacy, security or integrity of this data at Automatio. Automatio's [terms of service](https://automatio.ai/terms-of-service) and [privacy policy](https://automatio.ai/privacy) apply.
 
 ## Help
 

@@ -26,6 +26,7 @@ export const SiteConfiguration = () => {
         <p className="tw-mb-4">
           After a production deploy an Automatio agent opens the site, reads its pages and writes what it found in the
           deploy log. Each check uses credits of your Automatio account. Deploy previews are not checked.
+          The address of the deploy, the project's name and your words below are sent to Automatio, outside Netlify.
         </p>
         {site.data?.hasKey === false && (
           <p className="tw-mb-4">

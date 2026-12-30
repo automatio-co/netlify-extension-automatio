@@ -48,7 +48,7 @@ export const SiteConfiguration = () => {
             name="waitMinutes"
             type="number"
             label="Wait for the answer, in minutes (0 to 10)"
-            helpText="The build waits this long and the time counts as build time. With 0 the check only starts, and you read the answer in Automatio."
+            helpText="The build waits at most this long, and the time counts as build time. With 0 the check only starts, and you read the answer in Automatio."
           />
         </Form>
       </Card>

@@ -2,7 +2,7 @@
   "name": "netlify-extension-automatio",
   "version": "0.1.0",
   "private": true,
-  "description": "Netlify extension: an Automatio agent checks your site after each production deploy and writes what it found in the deploy summary",
+  "description": "Netlify extension: an Automatio agent checks your site after each production deploy and writes what it found in the deploy log",
   "license": "MIT",
   "type": "module",
   "main": "src/index.ts",

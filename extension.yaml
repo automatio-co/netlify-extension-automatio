@@ -1,7 +1,7 @@
 config:
   slug: 66soo2u9-automatio
   name: Automatio
-  description: An AI agent looks at your site after each production deploy and writes what it found in the deploy summary.
+  description: An AI agent looks at your site after each production deploy and writes what it found in the deploy log.
   ui:
     surfaces:
       - extension-team-configuration

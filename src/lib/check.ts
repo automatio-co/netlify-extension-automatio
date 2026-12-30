@@ -42,6 +42,9 @@ export const reportFor = (task: Task): Report => {
   };
 };
 
+/** The report as it stands in the deploy log. */
+export const logLines = ({ title, summary, text }: Report) => `${title}\n${text ?? summary}`;
+
 /** Never throws: a check that fails must not make a deploy look broken. */
 export const checkDeploy = async (options: Options): Promise<Report> => {
   const { sleep = (ms) => new Promise((done) => setTimeout(done, ms)), log = () => {} } = options;

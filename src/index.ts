@@ -1,5 +1,5 @@
 import { NetlifyExtension } from "@netlify/sdk";
-import { checkDeploy } from "./lib/check.js";
+import { checkDeploy, logLines } from "./lib/check.js";
 import { SITE_DEFAULTS, SiteConfigSchema, type SiteConfig } from "./schema/site-config.js";
 import { TeamConfigSchema, type TeamConfig } from "./schema/team-config.js";
 
@@ -30,24 +30,27 @@ extension.addBuildEventHandler("onSuccess", async ({ client, constants, utils })
   }
 
   if (!apiKey) {
-    utils.status.show({
+    const report = {
       title: "Automatio needs a key",
       summary: "Add your Automatio API key in the team settings of the extension.",
-    });
+    };
+    console.log(logLines(report));
+    utils.status.show(report);
     return;
   }
 
-  utils.status.show(
-    await checkDeploy({
-      apiKey,
-      url,
-      deployId,
-      siteName: process.env.SITE_NAME,
-      instructions: site.instructions,
-      waitMinutes: site.waitMinutes,
-      log: (line) => console.log(line),
-    })
-  );
+  const report = await checkDeploy({
+    apiKey,
+    url,
+    deployId,
+    siteName: process.env.SITE_NAME,
+    instructions: site.instructions,
+    waitMinutes: site.waitMinutes,
+    log: (line) => console.log(line),
+  });
+  // The log is in every view of a deploy. The status is shown only in some of them.
+  console.log(logLines(report));
+  utils.status.show(report);
 });
 
 export { extension };

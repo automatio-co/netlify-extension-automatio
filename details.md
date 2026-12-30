@@ -1,4 +1,4 @@
-Your deploy is green, but does the site look right? After each production deploy an [Automatio](https://automatio.ai) agent opens the site, looks at its pages and writes what it found in the deploy summary.
+Your deploy is green, but does the site look right? After each production deploy an [Automatio](https://automatio.ai) agent opens the site, looks at its pages and writes what it found in the deploy log.
 
 ## What it checks
 
@@ -16,7 +16,7 @@ The agent only looks. It is told to send no form, buy nothing and sign in nowher
 2. Install this extension and save the key in the team settings of the extension.
 3. Open a project, go to **Extensions**, then **Automatio**, and tick **Check this project**.
 
-The next production deploy shows the answer in its summary.
+The next production deploy has the answer at the end of its log. Netlify's classic view also shows it in the deploy summary.
 
 ## Good to know
 

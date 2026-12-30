@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { automatio } from "../src/lib/automatio.js";
-import { checkDeploy, goalFor, reportFor } from "../src/lib/check.js";
+import { checkDeploy, goalFor, logLines, reportFor } from "../src/lib/check.js";
 
 const KEY = "aut_madeUp_for_this_test"; // gitleaks:allow
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
@@ -30,6 +30,11 @@ const run = (answers: Array<() => Response>, waitMinutes = 1) => {
 };
 
 const started = () => json(202, { jobId: "j1", status: "running" });
+
+test("the log has the whole answer, or the summary when there is none", () => {
+  assert.equal(logLines({ title: "T", summary: "s", text: "s\nmore" }), "T\ns\nmore");
+  assert.equal(logLines({ title: "T", summary: "s" }), "T\ns");
+});
 
 test("the answer becomes the deploy summary", async () => {
   const { report, calls, lines } = run([

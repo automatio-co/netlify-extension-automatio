@@ -24,7 +24,7 @@ export const SiteConfiguration = () => {
       <Card>
         <CardTitle>Check each production deploy</CardTitle>
         <p className="tw-mb-4">
-          After a production deploy an Automatio agent opens the site, looks at its pages and writes what it found in the
+          After a production deploy an Automatio agent opens the site, reads its pages and writes what it found in the
           deploy log. Each check uses credits of your Automatio account. Deploy previews are not checked.
         </p>
         {site.data?.hasKey === false && (

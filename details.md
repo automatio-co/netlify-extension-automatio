@@ -5,7 +5,6 @@ Your deploy is green, but does the site look right? After each production deploy
 - Pages that do not load, on the start page and up to five pages it links to
 - Broken links and pictures
 - Placeholder text that was left in
-- A layout that is broken on the start page
 - Anything you add in plain words, for example "the pricing page shows three plans"
 
 The agent only looks. It is told to send no form, buy nothing and sign in nowhere. It never makes a deploy fail.

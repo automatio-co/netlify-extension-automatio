@@ -16,7 +16,7 @@ The agent only looks. It is told to send no form, buy nothing and sign in nowher
 2. Install this extension and save the key in the team settings of the extension.
 3. Open a project, go to **Extensions**, then **Automatio**, and tick **Check this project**.
 
-The next production deploy has the answer at the end of its log. Netlify's classic view also shows it in the deploy summary.
+The next production deploy has the answer at the end of its log. Where Netlify shows a deploy summary, it is there too.
 
 ## Good to know
 

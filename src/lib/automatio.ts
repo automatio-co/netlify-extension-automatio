@@ -34,6 +34,8 @@ export const automatio = (apiKey: string, fetcher: typeof fetch = fetch) => {
     } catch {
       throw new AutomatioError("Could not reach Automatio.");
     }
+    if (response.status === 401)
+      throw new AutomatioError("Automatio does not know this API key. Check it, or make a new one.", 401);
     const answer = (await response.json().catch(() => null)) as Record<string, any> | null;
     if (!response.ok || !answer) {
       const said = typeof answer?.error === "string" ? answer.error : "The call was refused.";
@@ -44,7 +46,9 @@ export const automatio = (apiKey: string, fetcher: typeof fetch = fetch) => {
   };
 
   return {
-    me: () => call<Record<string, unknown>>("/me"),
+    /** Whether the key is good and may start tasks. */
+    mayRunTasks: async () =>
+      (await call<{ capabilities?: { agent?: { granted?: boolean } } }>("/me")).capabilities?.agent?.granted === true,
     /** The same idempotencyKey returns the same task and never starts a second one. */
     start: (goal: string, idempotencyKey: string) =>
       call<{ jobId: string }>("/agent", { goal, idempotencyKey }),

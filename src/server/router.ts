@@ -16,14 +16,20 @@ export const appRouter = router({
     }),
     mutate: procedure.input(TeamConfigSchema).mutation(async ({ ctx: { teamId, client }, input }) => {
       if (!teamId) throw missing("teamId");
+      let mayRunTasks: boolean;
       try {
-        await automatio(input.apiKey).me();
+        mayRunTasks = await automatio(input.apiKey).mayRunTasks();
       } catch (error) {
         throw new TRPCError({
           code: "BAD_REQUEST",
           message: error instanceof AutomatioError ? error.message : "The key could not be checked.",
         });
       }
+      if (!mayRunTasks)
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "This key may not start tasks. Switch on agent runs for it in Automatio, then save it again.",
+        });
       await client.upsertTeamConfiguration(teamId, input);
     }),
   },

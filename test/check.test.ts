@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { automatio } from "../src/lib/automatio.js";
 import { checkDeploy, goalFor, reportFor } from "../src/lib/check.js";
 
 const KEY = "aut_madeUp_for_this_test"; // gitleaks:allow
@@ -72,10 +73,10 @@ test("with no waiting it only starts the task", async () => {
 });
 
 test("a refused key is said in words, and nothing is thrown", async () => {
-  const { report } = run([() => json(401, { error: "This key is not valid.", remedy: { action: "Make a new one." } })]);
+  const { report } = run([() => json(401, { error: "Send it in the header" })]);
   const { title, summary } = await report;
   assert.equal(title, "Automatio could not check this deploy");
-  assert.equal(summary, "Automatio (401): This key is not valid. Make a new one.");
+  assert.equal(summary, "Automatio does not know this API key. Check it, or make a new one.");
 });
 
 test("a task that waits, fails or says nothing is not shown as a check", () => {
@@ -87,4 +88,15 @@ test("a task that waits, fails or says nothing is not shown as a check", () => {
 test("the owner's words are in the task only when there are any", () => {
   assert.match(goalFor("https://a.example", "shop", "The price is 5."), /asked by the site's owner:\nThe price is 5\./);
   assert.doesNotMatch(goalFor("https://a.example"), /owner:/);
+});
+
+test("another refusal keeps Automatio's words and what to do", async () => {
+  const { report } = run([() => json(402, { error: "Out of credits.", remedy: { action: "Add credits." } })]);
+  assert.equal((await report).summary, "Automatio (402): Out of credits. Add credits.");
+});
+
+test("a key without agent runs is noticed", async () => {
+  const answer = (granted: boolean) => (async () => json(200, { capabilities: { agent: { granted } } })) as unknown as typeof fetch;
+  assert.equal(await automatio(KEY, answer(true)).mayRunTasks(), true);
+  assert.equal(await automatio(KEY, answer(false)).mayRunTasks(), false);
 });

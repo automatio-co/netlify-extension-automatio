@@ -23,4 +23,6 @@ npm run typecheck
 npm run build
 ```
 
+`example/` is a two-page site with two faults on purpose, a link to a page that is not there and leftover placeholder text. It is what the extension is tried on.
+
 MIT licence. API documentation: [automatio.ai/api-docs](https://automatio.ai/api-docs). Questions: support@automatio.ai

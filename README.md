@@ -2,6 +2,8 @@
 
 A Netlify extension. After each production deploy an [Automatio](https://automatio.ai) agent opens the site, looks at its pages and writes what it found in the deploy log.
 
+Install it: [app.netlify.com/extensions/66soo2u9-automatio](https://app.netlify.com/extensions/66soo2u9-automatio)
+
 How it works for a user, what it checks and what it costs: [details.md](details.md), which is also the page Netlify shows for the extension.
 
 ## The code

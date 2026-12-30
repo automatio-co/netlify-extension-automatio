@@ -1,0 +1,19 @@
+# Workaround for pnpm-specific phantom dependency issue. Later versions of the Sanity types move
+# this dependency to a peerDependency, which is the recommended way to distribute a library that
+# references React types and does not suffer from this problem.
+#
+# This is an internal SDK dependency and will have no impact on extensions builds, so it's safe to
+# remove this dependency.
+#
+# https://github.com/pnpm/pnpm/issues/7158
+overrides:
+  "@sanity/types@2>@types/react": "-"
+
+# pnpm 11+ refuses to install when dependencies with build scripts have not been explicitly
+# approved. These are the dependencies of the extension boilerplate that have build scripts.
+#
+# https://pnpm.io/settings#allowbuilds
+allowBuilds:
+  esbuild: true
+  netlify-cli: true
+  unix-dgram: false

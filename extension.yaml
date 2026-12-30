@@ -1,5 +1,5 @@
 config:
-  slug: automatio
+  slug: 66soo2u9-automatio
   name: Automatio
   description: An AI agent looks at your site after each production deploy and writes what it found in the deploy summary.
   ui:
